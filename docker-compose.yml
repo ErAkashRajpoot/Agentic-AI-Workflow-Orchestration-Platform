@@ -1,0 +1,40 @@
+# ============================================
+# Docker Compose — Full Stack
+# ============================================
+# Usage:
+#   docker-compose up --build
+#   Open: http://localhost:3000
+#   API:  http://localhost:8000/docs
+
+version: "3.9"
+
+services:
+  backend:
+    build: ./backend
+    container_name: agentic-backend
+    env_file:
+      - ./backend/.env
+    ports:
+      - "8000:8000"
+    volumes:
+      - backend_chroma:/app/chroma_db   # Persist ChromaDB data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/status')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+
+  frontend:
+    build: ./Frontend
+    container_name: agentic-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  backend_chroma:
+    driver: local

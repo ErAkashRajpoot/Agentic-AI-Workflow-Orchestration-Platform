@@ -1,0 +1,61 @@
+# ============================================
+# Agentic AI Platform — .gitignore
+# ============================================
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+*.whl
+
+# --- Virtual Environments ---
+venv/
+env/
+.venv/
+.env
+
+# --- Node.js ---
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# --- Build Outputs ---
+Frontend/dist/
+*.tsbuildinfo
+
+# --- IDE ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# --- ChromaDB (local data) ---
+backend/chroma_db/
+chroma_db/
+
+# --- Logs ---
+*.log
+logs/
+
+# --- OS ---
+.DS_Store
+Desktop.ini
+ehthumbs.db
+
+# --- Docker ---
+.docker/
+
+# --- Misc ---
+*.bak
+*.tmp
+.cache/
